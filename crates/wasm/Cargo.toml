@@ -1,0 +1,40 @@
+[package]
+name = "graph-studio-wasm"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Capa WebAssembly (`wasm-bindgen`) para renderizado, interacción y puente JS/TS."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["console_error_panic_hook"]
+
+[dependencies]
+graph-studio-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+wasm-bindgen.workspace = true
+serde-wasm-bindgen.workspace = true
+js-sys.workspace = true
+console_error_panic_hook = { workspace = true, optional = true }
+
+[dependencies.web-sys]
+workspace = true
+features = [
+    "console",
+    "Document",
+    "Element",
+    "HtmlCanvasElement",
+    "CanvasRenderingContext2d",
+    "MouseEvent",
+    "PointerEvent",
+    "WheelEvent",
+    "KeyboardEvent",
+    "Window",
+]
+
+[dev-dependencies]
+# TODO: Agregar `wasm-bindgen-test` cuando se escriban pruebas en navegador

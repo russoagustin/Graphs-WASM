@@ -1,0 +1,3 @@
+# Configuración de Clippy para el workspace
+too-many-arguments-threshold = 8
+type-complexity-threshold = 300
