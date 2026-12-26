@@ -1,3 +1,3 @@
-//! Bindings para selección, ejecución y control de algoritmos paso a paso.
+//! Bindings for selecting, executing, and stepping through algorithms.
 //!
-//! TODO: Exponer listado de algoritmos, ejecución, play/pause, step forward/backward y reset.
+//! TODO: Expose algorithm catalog, execution, play/pause, step forward/backward, and reset.

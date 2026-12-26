@@ -1,87 +1,87 @@
 # Graph WASM Studio
 
-Herramienta gráfica interactiva basada en **Rust + WebAssembly** para la creación, visualización y ejecución paso a paso de algoritmos sobre estructuras de datos, con enfoque principal en **grafos**.
+Interactive graphical tool built with **Rust + WebAssembly** for creating, visualizing, and stepping through algorithms on data structures, with a primary focus on **graphs**.
 
-> **Estado del proyecto:** Esqueleto inicial (solo estructura de carpetas, configuración y documentación; sin lógica implementada todavía).
-
----
-
-## Arquitectura general
-
-El proyecto está organizado como un **workspace de Cargo** separado en dos crates más una capa web ligera con **Vite + TypeScript**:
-
-- `crates/core`: Lógica pura en Rust, independiente del navegador (fácil de probar con `cargo test`).
-- `crates/wasm`: Capa compilada a WebAssembly con `wasm-bindgen` y `web-sys` encargada del puente JS/TS, el renderizado en `<canvas>` y la interacción gráfica.
-- `web/`: Interfaz web delgada (paneles, barra de herramientas, inspector y controles de reproducción) que consume el paquete WASM generado en `web/src/pkg/`.
-
-Más detalles en [docs/architecture.md](docs/architecture.md) y el plan por etapas en [docs/roadmap.md](docs/roadmap.md).
+> **Project status:** Initial scaffold (folder structure, configuration, and documentation only; no logic implemented yet).
 
 ---
 
-## Estructura de carpetas
+## General Architecture
+
+The project is organized as a **Cargo workspace** split into two crates plus a lightweight **Vite + TypeScript** web layer:
+
+- `crates/core`: Pure Rust logic, independent of the browser (easy to test with `cargo test`).
+- `crates/wasm`: Layer compiled to WebAssembly with `wasm-bindgen` and `web-sys`, responsible for the JS/TS bridge, `<canvas>` rendering, and graphical interaction.
+- `web/`: Thin web interface (panels, toolbar, inspector, and playback controls) consuming the WASM package generated in `web/src/pkg/`.
+
+See more details in [docs/architecture.md](docs/architecture.md) and the phased plan in [docs/roadmap.md](docs/roadmap.md).
+
+---
+
+## Folder Structure
 
 ```text
 .
 ├── .github/
 │   └── workflows/
-│       └── ci.yml                 # Pipeline de CI (fmt, clippy, test, wasm + web build)
+│       └── ci.yml                 # CI pipeline (fmt, clippy, test, wasm + web build)
 ├── crates/
-│   ├── core/                      # Rust puro (sin dependencias de navegador)
+│   ├── core/                      # Pure Rust (no browser dependencies)
 │   │   ├── Cargo.toml
 │   │   ├── src/
 │   │   │   ├── lib.rs
-│   │   │   ├── structures/        # Estructuras de datos
+│   │   │   ├── structures/        # Data structures
 │   │   │   │   ├── mod.rs
-│   │   │   │   ├── graph.rs       # Grafos (dirigidos, no dirigidos, ponderados)
-│   │   │   │   ├── tree.rs        # Árboles (binario, BST, AVL, heap, n-ario)
-│   │   │   │   ├── linked_list.rs # Listas enlazadas
-│   │   │   │   └── stack_queue.rs # Pila, cola y cola de prioridad
-│   │   │   ├── algorithms/        # Algoritmos visualizables
+│   │   │   │   ├── graph.rs       # Graphs (directed, undirected, weighted)
+│   │   │   │   ├── tree.rs        # Trees (binary, BST, AVL, heap, n-ary)
+│   │   │   │   ├── linked_list.rs # Linked lists
+│   │   │   │   └── stack_queue.rs # Stack, queue, and priority queue
+│   │   │   ├── algorithms/        # Visualizable algorithms
 │   │   │   │   ├── mod.rs
-│   │   │   │   ├── traits.rs      # Contrato común para algoritmos
+│   │   │   │   ├── traits.rs      # Common algorithm contract
 │   │   │   │   ├── traversal.rs   # BFS, DFS
 │   │   │   │   ├── shortest_path.rs # Dijkstra, A*, Bellman-Ford, Floyd-Warshall
 │   │   │   │   ├── mst.rs         # Kruskal, Prim
 │   │   │   │   └── topological.rs # Kahn, Tarjan, Kosaraju
-│   │   │   ├── execution/         # Trazas y reproducción paso a paso
+│   │   │   ├── execution/         # Traces and step-by-step playback
 │   │   │   │   ├── mod.rs
-│   │   │   │   ├── step.rs        # Eventos atómicos de visualización
-│   │   │   │   ├── state.rs       # Snapshots para step forward/backward
-│   │   │   │   └── runner.rs      # Control de ejecución y timeline
-│   │   │   ├── layout/            # Distribución automática de nodos
+│   │   │   │   ├── step.rs        # Atomic visualization events
+│   │   │   │   ├── state.rs       # Snapshots for step forward/backward
+│   │   │   │   └── runner.rs      # Execution control and timeline
+│   │   │   ├── layout/            # Automatic node positioning
 │   │   │   │   ├── mod.rs
-│   │   │   │   ├── force_directed.rs # Layout por fuerzas
-│   │   │   │   ├── hierarchical.rs   # Layout jerárquico (árboles/DAGs)
-│   │   │   │   └── grid.rs           # Circular / grilla
-│   │   │   └── io/                # Persistencia y formatos
+│   │   │   │   ├── force_directed.rs # Force-directed layout
+│   │   │   │   ├── hierarchical.rs   # Hierarchical layout (trees/DAGs)
+│   │   │   │   └── grid.rs           # Circular / grid
+│   │   │   └── io/                # Persistence and formats
 │   │   │       ├── mod.rs
-│   │   │       ├── serialization.rs # Esquema JSON versionado
-│   │   │       └── formats.rs       # DOT, matriz/lista de adyacencia, CSV
+│   │   │       ├── serialization.rs # Versioned JSON schema
+│   │   │       └── formats.rs       # DOT, adjacency matrix/list, CSV
 │   │   └── tests/
 │   │       ├── graph_tests.rs
 │   │       └── algorithms_tests.rs
-│   └── wasm/                      # Crate compilado a WebAssembly
+│   └── wasm/                      # Crate compiled to WebAssembly
 │       ├── Cargo.toml
 │       └── src/
 │           ├── lib.rs
-│           ├── error.rs           # Conversión de errores a JsValue
-│           ├── bindings/          # API expuesta a JS/TS vía wasm-bindgen
+│           ├── error.rs           # Error conversion to JsValue
+│           ├── bindings/          # API exposed to JS/TS via wasm-bindgen
 │           │   ├── mod.rs
 │           │   ├── graph_api.rs
 │           │   ├── engine_api.rs
 │           │   └── renderer_api.rs
-│           ├── renderer/          # Motor de dibujo en Canvas 2D
+│           ├── renderer/          # Canvas 2D drawing engine
 │           │   ├── mod.rs
 │           │   ├── canvas.rs
-│           │   ├── camera.rs      # Pan, zoom y coordenadas mundo <-> pantalla
-│           │   ├── theme.rs       # Estilos visuales por estado
-│           │   └── hit_test.rs    # Detección de selección bajo el puntero
-│           └── interaction/       # Entrada de usuario y edición
+│           │   ├── camera.rs      # Pan, zoom, and world <-> screen coordinates
+│           │   ├── theme.rs       # Visual styles per state
+│           │   └── hit_test.rs    # Pointer hit detection
+│           └── interaction/       # User input and editing
 │               ├── mod.rs
 │               ├── controller.rs
-│               ├── tools.rs       # Herramientas (select, node, edge, move, delete, pan)
+│               ├── tools.rs       # Tools (select, node, edge, move, delete, pan)
 │               └── history.rs     # Undo / Redo
-├── web/                           # Frontend Vite + TypeScript
+├── web/                           # Vite + TypeScript frontend
 │   ├── index.html
 │   ├── package.json
 │   ├── tsconfig.json
@@ -89,11 +89,11 @@ Más detalles en [docs/architecture.md](docs/architecture.md) y el plan por etap
 │   ├── public/
 │   └── src/
 │       ├── main.ts
-│       ├── bridge/                # Comunicación con el módulo WASM
+│       ├── bridge/                # Communication with the WASM module
 │       │   ├── wasm_loader.ts
 │       │   ├── events.ts
 │       │   └── types.ts
-│       ├── ui/                    # Paneles y controles de interfaz
+│       ├── ui/                    # Interface panels and controls
 │       │   ├── toolbar.ts
 │       │   ├── sidebar.ts
 │       │   ├── inspector.ts
@@ -105,14 +105,14 @@ Más detalles en [docs/architecture.md](docs/architecture.md) y el plan por etap
 │           ├── canvas.css
 │           └── panels.css
 ├── docs/
-│   ├── architecture.md            # Diagramas y decisiones de arquitectura
-│   └── roadmap.md                 # Fases sugeridas de implementación
-├── examples/                      # Grafos y casos de ejemplo (JSON/DOT)
+│   ├── architecture.md            # Architecture diagrams and decisions
+│   └── roadmap.md                 # Suggested implementation phases
+├── examples/                      # Example graphs and test cases (JSON/DOT)
 ├── Cargo.toml                     # Workspace manifest
-├── rust-toolchain.toml            # Toolchain estable + target wasm32
-├── rustfmt.toml                   # Formato de código Rust
-├── clippy.toml                    # Reglas de linting Clippy
-├── justfile                       # Comandos rápidos de desarrollo
+├── rust-toolchain.toml            # Stable toolchain + wasm32 target
+├── rustfmt.toml                   # Rust formatting rules
+├── clippy.toml                    # Clippy linting rules
+├── justfile                       # Common development shortcuts
 ├── .editorconfig
 ├── .gitignore
 ├── LICENSE
@@ -121,21 +121,21 @@ Más detalles en [docs/architecture.md](docs/architecture.md) y el plan por etap
 
 ---
 
-## Requisitos previos
+## Prerequisites
 
-- **Rust** (`rustup` con toolchain `stable` y target `wasm32-unknown-unknown`, configurado en `rust-toolchain.toml`).
-- **wasm-pack** para compilar `crates/wasm` y generar los bindings JS/TS:
+- **Rust** (`rustup` with `stable` toolchain and `wasm32-unknown-unknown` target, configured in `rust-toolchain.toml`).
+- **wasm-pack** to compile `crates/wasm` and generate JS/TS bindings:
   ```bash
   cargo install wasm-pack
   ```
-- **Node.js** (`>= 20.19` o `>= 22.12`, requerido por Vite 8) y `npm`.
-- *(Opcional)* **just** para usar los atajos definidos en `justfile`.
+- **Node.js** (`>= 20.19` or `>= 22.12`, required by Vite 8) and `npm`.
+- *(Optional)* **just** to use the shortcuts defined in `justfile`.
 
 ---
 
-## Primeros pasos (cuando empiece la implementación)
+## Getting Started
 
-1. **Instalar dependencias del frontend:**
+1. **Install frontend dependencies:**
    ```bash
    # Bash (Linux / macOS)
    (cd web && npm install)
@@ -145,28 +145,28 @@ Más detalles en [docs/architecture.md](docs/architecture.md) y el plan por etap
    Push-Location web; npm install; Pop-Location
    ```
 
-2. **Compilar el módulo WebAssembly en modo desarrollo:**
+2. **Build the WebAssembly module in dev mode:**
    ```bash
    wasm-pack build crates/wasm --target web --dev --out-dir ../../web/src/pkg
    ```
 
-3. **Iniciar el servidor de desarrollo web:**
+3. **Start the web development server:**
    ```bash
    npm --prefix web run dev
    ```
 
-4. **Ejecutar pruebas del núcleo en Rust:**
+4. **Run core Rust tests:**
    ```bash
    cargo test -p graph-studio-core
    ```
 
-5. **Verificar formato y lints:**
+5. **Check formatting and lints:**
    ```bash
    cargo fmt --all -- --check
    cargo clippy --workspace --all-targets -- -D warnings
    ```
 
-### Compilación para producción
+### Production Build
 
 ```bash
 wasm-pack build crates/wasm --target web --release --out-dir ../../web/src/pkg
@@ -175,34 +175,34 @@ npm --prefix web run build
 
 ---
 
-## Atajos con `just`
+## Shortcuts with `just`
 
-Si tienes `just` instalado:
+If you have `just` installed:
 
-| Comando | Descripción |
+| Command | Description |
 | --- | --- |
-| `just build-wasm-dev` | Compila `crates/wasm` en modo dev hacia `web/src/pkg` |
-| `just build-wasm` | Compila `crates/wasm` optimizado para producción |
-| `just web-install` | Instala dependencias en `web/` |
-| `just web-dev` | Levanta el servidor local de Vite |
-| `just web-build` | Verifica tipos y genera el bundle de producción |
-| `just test` | Ejecuta `cargo test -p graph-studio-core` |
-| `just check` | Corre `rustfmt --check` y `clippy` en todo el workspace |
-| `just clean` | Elimina `target/`, `web/src/pkg/` y `web/dist/` |
+| `just build-wasm-dev` | Builds `crates/wasm` in dev mode into `web/src/pkg` |
+| `just build-wasm` | Builds `crates/wasm` optimized for production |
+| `just web-install` | Installs dependencies in `web/` |
+| `just web-dev` | Starts the local Vite dev server |
+| `just web-build` | Type-checks and produces the production bundle |
+| `just test` | Runs `cargo test -p graph-studio-core` |
+| `just check` | Runs `rustfmt --check` and `clippy` across the workspace |
+| `just clean` | Removes `target/`, `web/src/pkg/`, and `web/dist/` |
 
 ---
 
-## Funcionalidades planificadas
+## Planned Features
 
-- **Editor gráfico interactivo:** creación/edición/eliminación de nodos y aristas (dirigidas, no dirigidas, ponderadas), pan/zoom, selección múltiple y deshacer/rehacer.
-- **Visualización y ejecución paso a paso:** controles play/pause, velocidad, avance/retroceso por paso, resaltado de estado e inspección de estructuras auxiliares (cola, pila, tabla de distancias, DSU).
-- **Algoritmos de grafos:** BFS, DFS, Dijkstra, A*, Bellman-Ford, Floyd-Warshall, Kruskal, Prim, ordenamiento topológico (Kahn) y componentes fuertemente conexas (Tarjan/Kosaraju).
-- **Otras estructuras de datos:** árboles (binario, BST, AVL, heap), listas enlazadas, pilas y colas.
-- **Layouts automáticos:** dirigido por fuerzas, jerárquico, circular y grilla.
-- **Importación y exportación:** JSON propio versionado, Graphviz DOT y matriz/lista de adyacencia.
+- **Interactive graph editor:** create/edit/delete nodes and edges (directed, undirected, weighted), pan/zoom, multi-selection, and undo/redo.
+- **Visualization and step-by-step execution:** play/pause controls, speed adjustment, step forward/backward, state highlighting, and inspection of auxiliary structures (queue, stack, distance table, DSU).
+- **Graph algorithms:** BFS, DFS, Dijkstra, A*, Bellman-Ford, Floyd-Warshall, Kruskal, Prim, topological sort (Kahn), and strongly connected components (Tarjan/Kosaraju).
+- **Other data structures:** trees (binary, BST, AVL, heap), linked lists, stacks, and queues.
+- **Automatic layouts:** force-directed, hierarchical, circular, and grid.
+- **Import and export:** versioned custom JSON, Graphviz DOT, and adjacency matrix/list.
 
 ---
 
-## Licencia
+## License
 
-Distribuido bajo la licencia MIT. Consulta [LICENSE](LICENSE) para más información.
+Distributed under the MIT license. See [LICENSE](LICENSE) for more information.

@@ -1,3 +1,3 @@
-//! Modos/herramientas de edición (Seleccionar, Crear Nodo, Crear Arista, Mover, Eliminar, Pan).
+//! Editing modes/tools (Select, Add Node, Add Edge, Move, Delete, Pan).
 //!
-//! TODO: Definir máquina de estados para las herramientas del editor gráfico.
+//! TODO: Define state machine for the graphical editor tools.

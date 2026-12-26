@@ -1,3 +1,3 @@
-//! Estructuras lineales: pila (LIFO), cola (FIFO) y cola de prioridad.
+//! Linear structures: stack (LIFO), queue (FIFO), and priority queue.
 //!
-//! TODO: Definir tipos base y vistas auxiliares para visualizar estructuras internas durante algoritmos.
+//! TODO: Define base types and auxiliary views to visualize internal structures during algorithms.

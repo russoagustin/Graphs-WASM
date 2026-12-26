@@ -1,4 +1,4 @@
-// Barra inferior de control de ejecución (play, pause, step back, step forward, velocidad, timeline).
-// TODO: Implementar componente de UI.
+// Bottom playback control bar (play, pause, step back, step forward, speed, timeline).
+// TODO: Implement UI component.
 
 export {};

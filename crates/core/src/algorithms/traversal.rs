@@ -1,3 +1,3 @@
-//! Algoritmos de recorrido de grafos (BFS, DFS).
+//! Graph traversal algorithms (BFS, DFS).
 //!
-//! TODO: Implementar recorridos que emitan eventos de visita, cola/pila y aristas exploradas.
+//! TODO: Implement traversals that emit visit, queue/stack, and explored-edge events.

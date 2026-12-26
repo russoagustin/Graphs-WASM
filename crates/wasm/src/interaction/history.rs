@@ -1,3 +1,3 @@
-//! Pila de comandos para deshacer/rehacer (Undo / Redo).
+//! Command stack for Undo / Redo.
 //!
-//! TODO: Definir patrón Command o snapshots incrementales para ediciones sobre la estructura.
+//! TODO: Define the Command pattern or incremental snapshots for edits on the structure.

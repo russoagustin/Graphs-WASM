@@ -1,3 +1,3 @@
-//! Bindings para control del lienzo, cámara, tema y eventos del puntero/teclado.
+//! Bindings for controlling the canvas, camera, theme, and pointer/keyboard events.
 //!
-//! TODO: Exponer enlace con `<canvas>`, redimensionado DPR, pan/zoom y cambio de herramienta activa.
+//! TODO: Expose `<canvas>` binding, DPR resizing, pan/zoom, and active tool switching.

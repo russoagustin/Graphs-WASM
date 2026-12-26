@@ -1,3 +1,3 @@
-//! Serialización y deserialización del documento completo (grafo + posiciones + metadatos).
+//! Serialization and deserialization of the full document (graph + positions + metadata).
 //!
-//! TODO: Definir esquema versionado en JSON con `serde`.
+//! TODO: Define a versioned JSON schema with `serde`.

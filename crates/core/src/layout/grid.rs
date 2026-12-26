@@ -1,3 +1,3 @@
-//! Layouts geométricos simples (circular, grilla, aleatorio controlado).
+//! Simple geometric layouts (circular, grid, seeded random).
 //!
-//! TODO: Implementar funciones puras de posicionamiento inicial.
+//! TODO: Implement pure initial positioning functions.

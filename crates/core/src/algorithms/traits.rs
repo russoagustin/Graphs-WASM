@@ -1,4 +1,4 @@
-//! Traits y contratos comunes para algoritmos visualizables.
+//! Common traits and contracts for visualizable algorithms.
 //!
-//! TODO: Definir `Algorithm`, descriptor de metadatos (nombre, complejidad, parámetros)
-//! y contrato de generación de pasos para reproducción visual.
+//! TODO: Define `Algorithm`, metadata descriptor (name, complexity, parameters),
+//! and step-generation contract for visual playback.

@@ -1,4 +1,4 @@
-//! Estructuras de datos soportadas por la herramienta.
+//! Data structures supported by the tool.
 
 pub mod graph;
 pub mod linked_list;

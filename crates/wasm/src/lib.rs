@@ -1,14 +1,14 @@
 //! `graph-studio-wasm`
 //!
-//! Capa de integración con el navegador compilada a WebAssembly:
-//! - Bindings públicos expuestos a JavaScript/TypeScript vía `wasm-bindgen`.
-//! - Renderizador gráfico sobre HTML5 Canvas 2D (o WebGL en el futuro).
-//! - Controlador de interacción (pan, zoom, selección, drag & drop, undo/redo).
+//! Browser integration layer compiled to WebAssembly:
+//! - Public bindings exposed to JavaScript/TypeScript via `wasm-bindgen`.
+//! - Graphics renderer on HTML5 Canvas 2D (or WebGL in the future).
+//! - Interaction controller (pan, zoom, selection, drag & drop, undo/redo).
 
 pub mod bindings;
 pub mod error;
 pub mod interaction;
 pub mod renderer;
 
-// TODO: Exponer la función de inicialización `#[wasm_bindgen(start)]` y configurar
-// `console_error_panic_hook` cuando comience la implementación.
+// TODO: Expose the `#[wasm_bindgen(start)]` initialization function and configure
+// `console_error_panic_hook` when implementation begins.

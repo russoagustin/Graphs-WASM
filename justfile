@@ -1,40 +1,40 @@
-# Atajos de tareas para desarrollo (requiere `just`: https://github.com/casey/just)
-# En Windows puedes ejecutar los comandos directamente desde README.md si no usas `just`.
+# Task shortcuts for development (requires `just`: https://github.com/casey/just)
+# On Windows, you can run the commands directly from README.md if you don't use `just`.
 
 default:
     @just --list
 
-# Compila el módulo WASM en modo desarrollo hacia web/src/pkg
+# Build the WASM module in development mode into web/src/pkg
 build-wasm-dev:
     wasm-pack build crates/wasm --target web --dev --out-dir ../../web/src/pkg
 
-# Compila el módulo WASM en modo release hacia web/src/pkg
+# Build the WASM module in release mode into web/src/pkg
 build-wasm:
     wasm-pack build crates/wasm --target web --release --out-dir ../../web/src/pkg
 
-# Instala dependencias del frontend
+# Install frontend dependencies
 [working-directory: 'web']
 web-install:
     npm install
 
-# Inicia el servidor de desarrollo del frontend
+# Start the frontend development server
 web-dev:
     npm --prefix web run dev
 
-# Compila el frontend para producción
+# Build the frontend for production
 web-build:
     npm --prefix web run build
 
-# Ejecuta tests de Rust (crate core)
+# Run Rust tests (core crate)
 test:
     cargo test -p graph-studio-core
 
-# Verifica formato y lints en todo el workspace
+# Check formatting and lints across the workspace
 check:
     cargo fmt --all -- --check
     cargo clippy --workspace --all-targets -- -D warnings
 
-# Limpia artefactos generados
+# Clean generated artifacts
 clean:
     cargo clean
     rm -rf web/src/pkg web/dist

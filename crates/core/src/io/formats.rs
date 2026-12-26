@@ -1,3 +1,3 @@
-//! Conversores para formatos externos (Graphviz DOT, lista de adyacencia, matriz de adyacencia, CSV).
+//! Converters for external formats (Graphviz DOT, adjacency list, adjacency matrix, CSV).
 //!
-//! TODO: Definir parsers y exportadores con manejo claro de errores.
+//! TODO: Define parsers and exporters with clear error handling.

@@ -4,11 +4,11 @@ version.workspace = true
 edition.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "Núcleo en Rust puro para estructuras de datos, algoritmos, trazas de ejecución y layouts."
+description = "Pure Rust core for data structures, algorithms, execution traces, and layouts."
 
 [dependencies]
 serde.workspace = true
 serde_json.workspace = true
 
 [dev-dependencies]
-# TODO: Agregar crates de testing si hace falta (por ej., proptest)
+# TODO: Add testing crates if needed (e.g., proptest)

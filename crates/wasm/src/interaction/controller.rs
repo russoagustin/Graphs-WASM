@@ -1,3 +1,3 @@
-//! Controlador central de eventos (pointer down/move/up, wheel, teclado).
+//! Central event controller (pointer down/move/up, wheel, keyboard).
 //!
-//! TODO: Coordinar la herramienta activa, cámara, selección y solicitudes de redibujo.
+//! TODO: Coordinate active tool, camera, selection, and redraw requests.

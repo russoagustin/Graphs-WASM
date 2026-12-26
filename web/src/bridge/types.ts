@@ -1,4 +1,4 @@
-// Contratos TypeScript espejo de los DTOs serializados desde Rust (`graph-studio-core` / `wasm`).
-// TODO: Definir interfaces para nodos, aristas, algoritmos, pasos de ejecución y herramientas.
+// TypeScript contracts mirroring DTOs serialized from Rust (`graph-studio-core` / `wasm`).
+// TODO: Define interfaces for nodes, edges, algorithms, execution steps, and tools.
 
 export {};

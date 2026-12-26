@@ -1,3 +1,3 @@
-//! Pruebas de integración para algoritmos y trazas de ejecución.
+//! Integration tests for algorithms and execution traces.
 //!
-//! TODO: Validar resultados esperados y secuencias de pasos para BFS, DFS, Dijkstra, MST, etc.
+//! TODO: Validate expected results and step sequences for BFS, DFS, Dijkstra, MST, etc.

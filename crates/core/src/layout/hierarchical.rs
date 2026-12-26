@@ -1,3 +1,3 @@
-//! Layout jerárquico por niveles (útil para árboles y DAGs).
+//! Hierarchical level-based layout (useful for trees and DAGs).
 //!
-//! TODO: Implementar asignación de capas y minimización básica de cruces de aristas.
+//! TODO: Implement layer assignment and basic edge-crossing minimization.

@@ -8,27 +8,27 @@ members = [
 [workspace.package]
 version = "0.1.0"
 edition = "2021"
-authors = ["Tu Nombre <tu-email@ejemplo.com>"]
+authors = ["Your Name <your-email@example.com>"]
 license = "MIT"
-repository = "https://github.com/tu-usuario/graph-wasm-studio"
+repository = "https://github.com/your-username/graph-wasm-studio"
 
 [workspace.dependencies]
-# Serialización entre Rust/WASM y JS/TS
+# Serialization between Rust/WASM and JS/TS
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 
-# Bindings de WebAssembly
+# WebAssembly bindings
 wasm-bindgen = "0.2"
 serde-wasm-bindgen = "0.6"
 js-sys = "0.3"
 web-sys = "0.3"
 console_error_panic_hook = "0.1"
 
-# Crate interno
+# Internal crate
 graph-studio-core = { path = "crates/core" }
 
 [profile.release]
-# Optimización orientada a tamaño de binario .wasm
+# Optimize for smaller .wasm binary size
 opt-level = "s"
 lto = true
 codegen-units = 1

@@ -1,3 +1,3 @@
-//! Pruebas de integración para operaciones sobre grafos y otras estructuras.
+//! Integration tests for graph and other data structure operations.
 //!
-//! TODO: Agregar pruebas de creación, edición, borrado, pesos y consistencia de adyacencias.
+//! TODO: Add tests for creation, editing, deletion, weights, and adjacency consistency.

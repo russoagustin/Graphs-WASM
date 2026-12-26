@@ -1,3 +1,3 @@
-//! Ordenamiento topológico y componentes fuertemente conexas (Kahn, Tarjan, Kosaraju).
+//! Topological sorting and strongly connected components (Kahn, Tarjan, Kosaraju).
 //!
-//! TODO: Implementar detección de ciclos, ordenamiento DAG y agrupación por componentes.
+//! TODO: Implement cycle detection, DAG ordering, and component grouping.

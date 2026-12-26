@@ -1,4 +1,4 @@
-//! Subsistema de renderizado gráfico del lienzo interactivo.
+//! Rendering subsystem for the interactive canvas.
 
 pub mod camera;
 pub mod canvas;

@@ -1,3 +1,3 @@
-//! Estructuras de listas enlazadas (simple, doble, circular).
+//! Linked list structures (singly, doubly, circular).
 //!
-//! TODO: Definir nodos, punteros lógicos y operaciones básicas con trazas de ejecución.
+//! TODO: Define nodes, logical pointers, and basic operations with execution traces.

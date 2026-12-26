@@ -1,3 +1,3 @@
-//! Bindings para manipulación de grafos y otras estructuras desde JS/TS.
+//! Bindings for manipulating graphs and other structures from JS/TS.
 //!
-//! TODO: Exponer comandos para crear/editar/eliminar nodos y aristas, importar y exportar.
+//! TODO: Expose commands to create/edit/delete nodes and edges, import, and export.

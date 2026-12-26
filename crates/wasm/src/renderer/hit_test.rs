@@ -1,3 +1,3 @@
-//! Detección de colisiones puntero-elemento (hit testing) para nodos, aristas y etiquetas.
+//! Pointer-to-element hit testing for nodes, edges, and labels.
 //!
-//! TODO: Implementar consultas en coordenadas de mundo considerando zoom y radio de selección.
+//! TODO: Implement world-coordinate queries accounting for zoom and selection radius.

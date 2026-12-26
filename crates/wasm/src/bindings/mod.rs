@@ -1,4 +1,4 @@
-//! API pública expuesta hacia JavaScript/TypeScript mediante `wasm-bindgen`.
+//! Public API exposed to JavaScript/TypeScript via `wasm-bindgen`.
 
 pub mod engine_api;
 pub mod graph_api;

@@ -1,3 +1,3 @@
-//! Controlador de ejecución (`Runner`) y línea de tiempo de pasos.
+//! Execution controller (`Runner`) and step timeline.
 //!
-//! TODO: Gestionar play/pause, velocidad, step forward/backward, reset y progreso actual.
+//! TODO: Manage play/pause, speed, step forward/backward, reset, and current progress.

@@ -1,4 +1,4 @@
-// Cargador del paquete WebAssembly compilado en `src/pkg/` por `wasm-pack`.
-// TODO: Importar e inicializar el módulo WASM y exponer una instancia singleton tipada.
+// Loader for the WebAssembly package compiled into `src/pkg/` by `wasm-pack`.
+// TODO: Import and initialize the WASM module and expose a typed singleton instance.
 
 export {};

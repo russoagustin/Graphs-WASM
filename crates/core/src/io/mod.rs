@@ -1,4 +1,4 @@
-//! Serialización, importación y exportación de estructuras de datos.
+//! Serialization, import, and export of data structures.
 
 pub mod formats;
 pub mod serialization;

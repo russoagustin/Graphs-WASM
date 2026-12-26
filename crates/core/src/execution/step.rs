@@ -1,4 +1,4 @@
-//! Definición de pasos atómicos (`ExecutionStep`) y eventos visuales.
+//! Atomic step definitions (`ExecutionStep`) and visual events.
 //!
-//! TODO: Definir eventos serializables (resaltar nodo, activar arista, actualizar distancia,
-//! mutar cola/pila/tabla, mensaje explicativo, línea de pseudocódigo activa).
+//! TODO: Define serializable events (highlight node, activate edge, update distance,
+//! mutate queue/stack/table, explanatory message, active pseudocode line).

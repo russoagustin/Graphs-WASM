@@ -1,3 +1,3 @@
-//! Paleta visual y estilos por estado de nodo/arista (default, visitado, activo, camino óptimo).
+//! Visual palette and per-state styles for nodes/edges (default, visited, active, shortest path).
 //!
-//! TODO: Definir temas claro/oscuro sincronizados con las variables CSS del frontend.
+//! TODO: Define light/dark themes synchronized with the frontend CSS variables.

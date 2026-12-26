@@ -1,3 +1,3 @@
-//! Estructuras de árboles (binario, BST, AVL, heap, n-ario).
+//! Tree structures (binary, BST, AVL, heap, n-ary).
 //!
-//! TODO: Definir modelos de nodos, relaciones padre/hijo y utilidades de conversión a grafo visual.
+//! TODO: Define node models, parent/child relationships, and visual graph conversion utilities.

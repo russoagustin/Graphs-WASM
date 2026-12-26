@@ -1,3 +1,3 @@
-//! Estado instantáneo (`Snapshot`) del algoritmo en un paso determinado.
+//! Point-in-time algorithm state (`Snapshot`) at a given step.
 //!
-//! TODO: Definir estructura para soportar avance, retroceso (step back) y salto a cualquier paso.
+//! TODO: Define structure supporting step forward, step backward, and jumping to any step.

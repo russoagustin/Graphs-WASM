@@ -1,3 +1,3 @@
-//! Cámara 2D y transformaciones de coordenadas (mundo <-> pantalla, pan y zoom).
+//! 2D camera and coordinate transformations (world <-> screen, pan, and zoom).
 //!
-//! TODO: Definir estado de cámara, límites de zoom y ajuste automático al contenido (fit-to-view).
+//! TODO: Define camera state, zoom limits, and fit-to-view adjustment.

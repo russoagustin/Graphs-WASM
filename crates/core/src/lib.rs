@@ -1,10 +1,10 @@
 //! `graph-studio-core`
 //!
-//! Biblioteca en Rust puro (independiente de WebAssembly) que contendrá:
-//! - Estructuras de datos (principalmente grafos, además de árboles, listas, pilas/colas).
-//! - Algoritmos y generación de trazas paso a paso para visualización.
-//! - Motores de posicionamiento automático (layouts).
-//! - Serialización e importación/exportación de estructuras.
+//! Pure Rust library (independent of WebAssembly) containing:
+//! - Data structures (primarily graphs, plus trees, linked lists, stacks/queues).
+//! - Algorithms and step-by-step trace generation for visualization.
+//! - Automatic positioning engines (layouts).
+//! - Serialization and import/export of structures.
 
 pub mod algorithms;
 pub mod execution;

@@ -1,3 +1,3 @@
-//! Algoritmos de árbol de expansión mínima (Kruskal, Prim).
+//! Minimum spanning tree algorithms (Kruskal, Prim).
 //!
-//! TODO: Implementar selección de aristas, integración con Union-Find (DSU) y estados visuales.
+//! TODO: Implement edge selection, Union-Find (DSU) integration, and visual states.

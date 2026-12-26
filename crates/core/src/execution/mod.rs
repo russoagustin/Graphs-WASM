@@ -1,4 +1,4 @@
-//! Modelo de ejecución paso a paso para inspección y animación.
+//! Step-by-step execution model for inspection and animation.
 
 pub mod runner;
 pub mod state;

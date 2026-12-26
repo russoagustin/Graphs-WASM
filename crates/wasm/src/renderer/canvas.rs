@@ -1,3 +1,3 @@
-//! Renderizado sobre HTML5 Canvas 2D (nodos, aristas dirigidas/curvas, pesos, etiquetas, overlays).
+//! HTML5 Canvas 2D rendering (nodes, directed/curved edges, weights, labels, overlays).
 //!
-//! TODO: Definir pipeline de dibujo y soporte para `devicePixelRatio`.
+//! TODO: Define drawing pipeline and `devicePixelRatio` support.

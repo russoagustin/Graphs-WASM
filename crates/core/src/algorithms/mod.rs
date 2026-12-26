@@ -1,4 +1,4 @@
-//! Catálogo de algoritmos ejecutables sobre las estructuras de datos.
+//! Catalog of executable algorithms over the data structures.
 
 pub mod mst;
 pub mod shortest_path;

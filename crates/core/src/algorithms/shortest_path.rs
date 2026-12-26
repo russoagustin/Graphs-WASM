@@ -1,3 +1,3 @@
-//! Algoritmos de caminos mínimos (Dijkstra, A*, Bellman-Ford, Floyd-Warshall).
+//! Shortest-path algorithms (Dijkstra, A*, Bellman-Ford, Floyd-Warshall).
 //!
-//! TODO: Implementar algoritmos ponderados y registro de relajación de aristas y heurísticas.
+//! TODO: Implement weighted algorithms and record edge relaxations and heuristics.

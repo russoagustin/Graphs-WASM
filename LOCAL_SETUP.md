@@ -1,26 +1,26 @@
-# Guía de configuración local (`LOCAL_SETUP.md`)
+# Local Setup Guide (`LOCAL_SETUP.md`)
 
-Paso a paso para preparar el entorno, compilar el módulo WebAssembly, levantar la interfaz web y ejecutar las pruebas unitarias de **Graph WASM Studio**.
+Step-by-step instructions to set up the environment, compile the WebAssembly module, start the web interface, and run unit tests for **Graph WASM Studio**.
 
-> **Nota sobre el estado actual:** El repositorio es un esqueleto inicial sin lógica implementada. Los comandos de compilación, verificación y pruebas descritos aquí son los que aplican a la estructura configurada; mientras los archivos contengan solo stubs, `cargo test` ejecutará 0 pruebas y la web mostrará un `<div id="app"></div>` vacío.
+> **Note on current status:** The repository is an early scaffold with minimal logic implemented. The build, check, and test commands described here match the configured workspace layout; while modules only contain stubs, `cargo test` runs 0 tests and the web app shows an empty `<div id="app"></div>`.
 
 ---
 
-## 1. Requisitos previos
+## 1. Prerequisites
 
-Instala las siguientes herramientas antes de comenzar:
+Install the following tools before getting started:
 
-| Herramienta | Propósito | Versión recomendada |
+| Tool | Purpose | Recommended version |
 | --- | --- | --- |
-| **Rust (`rustup` + `cargo`)** | Compilar `crates/core` y `crates/wasm` | `stable` (gestionado por `rust-toolchain.toml`) |
-| **Target `wasm32-unknown-unknown`** | Compilar Rust a WebAssembly | Incluido en `rust-toolchain.toml` |
-| **`wasm-pack`** | Compilar el crate WASM y generar bindings JS/TS | Última estable |
-| **Node.js + `npm`** | Ejecutar Vite y TypeScript en `web/` | Node.js `>= 20.19` o `>= 22.12` (requerido por Vite 8) |
-| **`just`** *(opcional)* | Ejecutar atajos definidos en `justfile` | Última estable |
+| **Rust (`rustup` + `cargo`)** | Compile `crates/core` and `crates/wasm` | `stable` (managed by `rust-toolchain.toml`) |
+| **Target `wasm32-unknown-unknown`** | Compile Rust to WebAssembly | Included in `rust-toolchain.toml` |
+| **`wasm-pack`** | Build the WASM crate and generate JS/TS bindings | Latest stable |
+| **Node.js + `npm`** | Run Vite and TypeScript in `web/` | Node.js `>= 20.19` or `>= 22.12` (required by Vite 8) |
+| **`just`** *(optional)* | Run shortcuts defined in `justfile` | Latest stable |
 
-### Verificación rápida
+### Quick Verification
 
-Ejecuta en tu terminal (PowerShell en Windows, o bash/zsh en Linux/macOS):
+Run in your terminal (PowerShell on Windows, or bash/zsh on Linux/macOS):
 
 ```bash
 rustc --version
@@ -31,82 +31,82 @@ node --version
 npm --version
 ```
 
-### Instalación de todos los requisitos
+### Installing All Prerequisites
 
-#### Opción A — PowerShell (Windows)
+#### Option A — PowerShell (Windows)
 
 ```powershell
-# 1. Instalar Rust (rustup), Node.js LTS y just (opcional)
+# 1. Install Rust (rustup), Node.js LTS, and just (optional)
 winget install --id Rustlang.Rustup --exact
 winget install --id OpenJS.NodeJS.LTS --exact
-winget install --id Casey.Just --exact   # opcional
+winget install --id Casey.Just --exact   # optional
 
-# (Si necesitas el linker MSVC en Windows para compilar crates nativos)
+# (If you need the MSVC linker on Windows to compile native crates)
 # winget install --id Microsoft.VisualStudio.2022.BuildTools --exact
 
-# 2. Cierra y vuelve a abrir PowerShell para que se actualice el PATH,
-#    luego configura el toolchain, componentes y target de WebAssembly:
+# 2. Close and reopen PowerShell so PATH refreshes,
+#    then configure the toolchain, components, and WebAssembly target:
 rustup toolchain install stable
 rustup component add rustfmt clippy
 rustup target add wasm32-unknown-unknown
 
-# 3. Instalar wasm-pack (no está en el registro oficial de winget):
+# 3. Install wasm-pack (not in the official winget registry):
 cargo install wasm-pack
-# Alternativa rápida con npm (sin compilar):
+# Quick alternative with npm (no compilation):
 # npm install -g wasm-pack
-# O binario directo: https://github.com/wasm-bindgen/wasm-pack/releases
+# Or direct binary: https://github.com/wasm-bindgen/wasm-pack/releases
 
-# 4. Instala las dependencias del frontend:
+# 4. Install frontend dependencies:
 Push-Location web
 npm install
 Pop-Location
 ```
 
-#### Opción B — Bash (Linux / macOS)
+#### Option B — Bash (Linux / macOS)
 
 ```bash
-# 1. Instalar Rust (rustup) y cargar cargo en la sesión actual
+# 1. Install Rust (rustup) and load cargo into the current session
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 source "$HOME/.cargo/env"
 
-# 2. Configurar toolchain estable, componentes y target de WebAssembly
+# 2. Configure stable toolchain, components, and WebAssembly target
 rustup toolchain install stable
 rustup component add rustfmt clippy
 rustup target add wasm32-unknown-unknown
 
-# 3. Instalar wasm-pack
+# 3. Install wasm-pack
 curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh
 
-# 4. Instalar Node.js LTS (elige la opción según tu sistema)
+# 4. Install Node.js LTS (pick the option for your OS)
 #    macOS (Homebrew):
 brew install node
-#    Ubuntu / Debian (NodeSource LTS 20 o superior):
+#    Ubuntu / Debian (NodeSource LTS 20 or later):
 #    curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash - && sudo apt-get install -y nodejs
-#    Alternativa multiplataforma con nvm (https://github.com/nvm-sh/nvm):
+#    Cross-platform alternative with nvm (https://github.com/nvm-sh/nvm):
 #    nvm install --lts && nvm use --lts
 
-# 5. Instalar `just` (opcional)
+# 5. Install `just` (optional)
 cargo install just
 
-# 6. Instalar dependencias del frontend
+# 6. Install frontend dependencies
 (cd web && npm install)
 ```
 
-> **Alternativa universal:** En Linux/macOS/Windows también puedes instalar `wasm-pack` con `cargo install wasm-pack` o `npm install -g wasm-pack`.
+> **Universal alternative:** On Linux/macOS/Windows you can also install `wasm-pack` with `cargo install wasm-pack` or `npm install -g wasm-pack`.
 
 ---
 
-## 2. Configuración inicial del proyecto
+## 2. Initial Project Setup
 
-Ubícate en la raíz del repositorio (donde está `Cargo.toml`) y ejecuta:
+From the repository root (where `Cargo.toml` lives):
 
-1. **Verificar que Cargo resuelve el workspace y toolchain correctamente:**
+1. **Verify Cargo resolves the workspace and toolchain properly:**
    ```bash
    cargo check --workspace
    ```
-   *(Al existir `rust-toolchain.toml`, `rustup` seleccionará `stable` y se asegurará de tener `rustfmt`, `clippy` y `wasm32-unknown-unknown`.)*
+   *(Because `rust-toolchain.toml` is present, `rustup` automatically selects `stable` and ensures `rustfmt`, `clippy`, and `wasm32-unknown-unknown` are installed.)*
 
-2. **Instalar dependencias del frontend (`web/`):**
+2. **Install frontend dependencies (`web/`):**
    ```powershell
    # PowerShell (Windows)
    Push-Location web; npm install; Pop-Location
@@ -115,98 +115,98 @@ Ubícate en la raíz del repositorio (donde está `Cargo.toml`) y ejecuta:
    # Bash (Linux / macOS)
    (cd web && npm install)
    ```
-   *(No uses `npm --prefix web install` porque en npm 10 falla con `ENOENT` buscando `package.json` en la raíz en lugar de `web/`.)*
-   Esto creará `web/node_modules/` y `web/package-lock.json` (necesario luego si usas el flujo de CI en `.github/workflows/ci.yml`).
+   *(Do not use `npm --prefix web install` because on npm 10 it fails with `ENOENT` looking for `package.json` at the root instead of `web/`.)*
+   This creates `web/node_modules/` and `web/package-lock.json` (required later by the CI workflow in `.github/workflows/ci.yml`).
 
-3. ***(Opcional)* Actualizar metadatos del proyecto:**
-   Reemplaza los valores de ejemplo (`Tu Nombre`, `tu-email@ejemplo.com`, `tu-usuario`) en `Cargo.toml` y `LICENSE` antes de publicar o hacer commits iniciales.
+3. ***(Optional)* Update project metadata:**
+   Replace the placeholder values (`Your Name`, `your-email@example.com`, `your-username`) in `Cargo.toml` and `LICENSE` before publishing.
 
 ---
 
-## 3. Compilar el módulo WebAssembly
+## 3. Building the WebAssembly Module
 
-El frontend espera los artefactos generados por `wasm-pack` dentro de `web/src/pkg/` (ruta ignorada por Git en `.gitignore`).
+The frontend expects artifacts generated by `wasm-pack` inside `web/src/pkg/` (ignored by Git via `.gitignore`).
 
-### Modo desarrollo (compilación rápida + símbolos de depuración)
+### Development Mode (fast build + debug symbols)
 
 ```bash
 wasm-pack build crates/wasm --target web --dev --out-dir ../../web/src/pkg
 ```
 
-### Modo producción (optimizado para tamaño con `opt-level = "s"` y `lto = true`)
+### Production Mode (size-optimized with `opt-level = "s"` and `lto = true`)
 
 ```bash
 wasm-pack build crates/wasm --target web --release --out-dir ../../web/src/pkg
 ```
 
-> **Importante:** `--out-dir` es relativo al crate `crates/wasm`, por lo que `../../web/src/pkg` apunta a `<raíz>/web/src/pkg`.
+> **Important:** `--out-dir` is relative to the `crates/wasm` crate, so `../../web/src/pkg` points to `<root>/web/src/pkg`.
 
-Cada vez que modifiques código Rust en `crates/core` o `crates/wasm`, vuelve a ejecutar `wasm-pack build` para actualizar `web/src/pkg/`.
+Whenever you modify Rust code in `crates/core` or `crates/wasm`, rerun `wasm-pack build` to update `web/src/pkg/`.
 
 ---
 
-## 4. Levantar el proyecto en local
+## 4. Running the Project Locally
 
-Con `web/src/pkg/` ya generado y las dependencias de `web/` instaladas:
+With `web/src/pkg/` generated and `web/` dependencies installed:
 
-### Servidor de desarrollo (Vite)
+### Development Server (Vite)
 
 ```bash
 npm --prefix web run dev
 ```
 
-Abre en el navegador la URL que muestre la terminal (por defecto `http://localhost:5173`).
+Open the URL printed in the terminal in your browser (defaults to `http://localhost:5173`).
 
-### Compilar y previsualizar el build de producción
+### Build and Preview the Production Bundle
 
 ```bash
-# 1. Verifica tipos TypeScript y genera web/dist/
+# 1. Type-check TypeScript and generate web/dist/
 npm --prefix web run build
 
-# 2. Sirve localmente la carpeta web/dist/
+# 2. Serve web/dist/ locally
 npm --prefix web run preview
 ```
 
 ---
 
-## 5. Ejecución de pruebas unitarias y de integración
+## 5. Running Unit and Integration Tests
 
-### Pruebas de Rust (`graph-studio-core`)
+### Rust Tests (`graph-studio-core`)
 
-`crates/core` es Rust puro (sin dependencias del navegador), por lo que las pruebas se ejecutan de forma nativa:
+`crates/core` is pure Rust (no browser dependencies), so tests run natively:
 
 ```bash
-# Ejecutar todas las pruebas del núcleo (unitarias e integración)
+# Run all core tests (unit and integration)
 cargo test -p graph-studio-core
 
-# Mostrar salida de println!/dbg! durante las pruebas
+# Show println!/dbg! output during tests
 cargo test -p graph-studio-core -- --nocapture
 
-# Ejecutar solo un archivo de integración (por ej., graph_tests.rs o algorithms_tests.rs)
+# Run a single integration test file (e.g., graph_tests.rs or algorithms_tests.rs)
 cargo test -p graph-studio-core --test graph_tests
 cargo test -p graph-studio-core --test algorithms_tests
 
-# Filtrar por nombre de prueba específica
-cargo test -p graph-studio-core nombre_de_la_prueba
+# Filter by specific test name
+cargo test -p graph-studio-core test_name
 ```
 
-### Pruebas en todo el workspace
+### Workspace-wide Tests
 
 ```bash
 cargo test --workspace
 ```
 
-### Pruebas del crate WASM en navegador *(futuro)*
+### WASM Crate Browser Tests *(future)*
 
-Cuando se agregue `wasm-bindgen-test` a `[dev-dependencies]` en `crates/wasm/Cargo.toml`, podrás ejecutar pruebas en navegador headless con:
+Once `wasm-bindgen-test` is added to `[dev-dependencies]` in `crates/wasm/Cargo.toml`, you can run headless browser tests with:
 
 ```bash
 wasm-pack test --headless --firefox crates/wasm
-# o con Chrome:
+# or with Chrome:
 wasm-pack test --headless --chrome crates/wasm
 ```
 
-### Verificación de tipos en el frontend (TypeScript)
+### Frontend Type Checking (TypeScript)
 
 ```bash
 npm --prefix web run typecheck
@@ -214,70 +214,70 @@ npm --prefix web run typecheck
 
 ---
 
-## 6. Formato, lints y checks recomendados
+## 6. Formatting, Lints, and Recommended Checks
 
-Antes de subir cambios, ejecuta los mismos controles configurados en `.github/workflows/ci.yml`:
+Before pushing changes, run the same checks configured in `.github/workflows/ci.yml`:
 
 ```bash
-# Revisar formato de código Rust (sin modificar archivos)
+# Check Rust formatting (without modifying files)
 cargo fmt --all -- --check
 
-# Aplicar formato automáticamente
+# Apply formatting automatically
 cargo fmt --all
 
-# Lints estrictos con Clippy
+# Strict lints with Clippy
 cargo clippy --workspace --all-targets -- -D warnings
 
-# Verificación de compilación del workspace
+# Verify workspace compilation
 cargo check --workspace
 
-# Verificación de tipos TypeScript
+# TypeScript type checking
 npm --prefix web run typecheck
 ```
 
 ---
 
-## 7. Atajos con `just` (opcional)
+## 7. Shortcuts with `just` (optional)
 
-Si instalaste `just`, puedes ejecutar las tareas desde la raíz usando `justfile`:
+If you installed `just`, you can run tasks from the root using `justfile`:
 
 ```bash
-just --list           # Lista todos los comandos disponibles
-just web-install      # npm install dentro de web/
+just --list           # List all available commands
+just web-install      # npm install inside web/
 just build-wasm-dev   # wasm-pack build (dev) -> web/src/pkg
 just build-wasm       # wasm-pack build (release) -> web/src/pkg
 just web-dev          # npm --prefix web run dev
 just web-build        # npm --prefix web run build
 just test             # cargo test -p graph-studio-core
 just check            # cargo fmt --check + cargo clippy
-just clean            # Elimina target/, web/src/pkg y web/dist
+just clean            # Remove target/, web/src/pkg, and web/dist
 ```
 
 ---
 
-## 8. Solución de problemas frecuentes
+## 8. Common Troubleshooting
 
-- **`error[E0463]: can't find crate for 'std'` al compilar para `wasm32`**
-  - Instala el target faltante:
+- **`error[E0463]: can't find crate for 'std'` when compiling for `wasm32`**
+  - Install the missing target:
     ```bash
     rustup target add wasm32-unknown-unknown
     ```
 
-- **`wasm-pack: command not found` (o no se reconoce el término en PowerShell)**
-  - Asegúrate de que la carpeta de binarios de Cargo esté en tu `PATH` (`%USERPROFILE%\.cargo\bin` en Windows, `~/.cargo/bin` en Linux/macOS) y vuelve a abrir la terminal.
+- **`wasm-pack: command not found` (or not recognized in PowerShell)**
+  - Make sure Cargo's bin directory is on your `PATH` (`%USERPROFILE%\.cargo\bin` on Windows, `~/.cargo/bin` on Linux/macOS) and reopen your terminal.
 
-- **Vite no encuentra los imports de `@pkg/*` (`web/src/pkg`)**
-  - `web/src/pkg/` no se versiona en Git. Ejecuta primero:
+- **Vite cannot find `@pkg/*` imports (`web/src/pkg`)**
+  - `web/src/pkg/` is not tracked in Git. Run first:
     ```bash
     wasm-pack build crates/wasm --target web --dev --out-dir ../../web/src/pkg
     ```
 
-- **En Windows: `just clean` falla en PowerShell**
-  - El comando `clean` de `justfile` usa `rm -rf`. Si no tienes Git Bash/WSL en el `PATH`, limpia manualmente desde PowerShell:
+- **On Windows: `just clean` fails in PowerShell**
+  - The `clean` recipe in `justfile` uses `rm -rf`. If you do not have Git Bash/WSL on your `PATH`, clean manually from PowerShell:
     ```powershell
     cargo clean
     Remove-Item -Recurse -Force web\src\pkg, web\dist -ErrorAction SilentlyContinue
     ```
 
-- **Errores de compilación C/linker en Windows al instalar crates o `wasm-pack`**
-  - Asegúrate de tener instaladas las **Build Tools for Visual Studio** con la carga de trabajo *Desktop development with C++*.
+- **C/linker build errors on Windows when installing crates or `wasm-pack`**
+  - Make sure **Build Tools for Visual Studio** is installed with the *Desktop development with C++* workload.

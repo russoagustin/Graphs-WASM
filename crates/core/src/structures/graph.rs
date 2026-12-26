@@ -1,7 +1,6 @@
-//! Representación de grafos (dirigidos, no dirigidos, ponderados, multigrafos).
+//! Graph representation (directed, undirected, weighted, multigraphs).
 //!
-//! TODO: Definir tipos para identificadores de nodos/aristas (`NodeId`, `EdgeId`),
-//! atributos visuales/metadatos, lista de adyacencia y operaciones CRUD.
+//! TODO: Define visual attributes/metadata, adjacency helpers, and remaining CRUD operations.
 
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;

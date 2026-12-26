@@ -1,4 +1,4 @@
-// Panel inspector derecho (propiedades de nodo/arista, pseudocódigo, cola/pila/tabla de distancias).
-// TODO: Implementar componente de UI.
+// Right inspector panel (node/edge properties, pseudocode, queue/stack/distance table).
+// TODO: Implement UI component.
 
 export {};

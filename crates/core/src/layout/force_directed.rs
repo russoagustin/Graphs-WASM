@@ -1,3 +1,3 @@
-//! Layout dirigido por fuerzas (Fruchterman-Reingold / spring-electric).
+//! Force-directed layout (Fruchterman-Reingold / spring-electric).
 //!
-//! TODO: Implementar simulación de repulsión/atracción y criterios de convergencia.
+//! TODO: Implement repulsion/attraction simulation and convergence criteria.

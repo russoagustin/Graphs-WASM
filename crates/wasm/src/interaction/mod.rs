@@ -1,4 +1,4 @@
-//! Gestión de interacción de usuario, herramientas de edición e historial.
+//! User interaction handling, editing tools, and undo/redo history.
 
 pub mod controller;
 pub mod history;

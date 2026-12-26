@@ -1,3 +1,3 @@
-//! Tipos de error y conversión hacia `JsValue` para cruzar la frontera WASM/JS.
+//! Error types and conversion to `JsValue` across the WASM/JS boundary.
 //!
-//! TODO: Definir enum de errores (`StudioError`) e implementar conversión a `JsValue`.
+//! TODO: Define error enum (`StudioError`) and implement conversion to `JsValue`.
