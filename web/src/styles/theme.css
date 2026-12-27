@@ -1,2 +1,61 @@
-/* CSS variables for colors, typography, and spacing (light/dark theme). */
-/* TODO: Define visual tokens synchronized with `crates/wasm/src/renderer/theme.rs`. */
+/* CSS variables for colors, typography, and spacing (dark/light theme). */
+/* Canvas tokens are synchronized with `crates/wasm/src/renderer/theme.rs`. */
+
+:root,
+[data-theme="dark"] {
+  --canvas-bg: #0f141c;
+  --surface-bg: #161d29;
+  --surface-elevated: #1e293b;
+  --surface-hover: #26354a;
+  --border-color: #2b374b;
+  --border-strong: #3c4d68;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --accent: #38bdf8;
+  --accent-bg: rgba(56, 189, 248, 0.14);
+  --accent-border: rgba(56, 189, 248, 0.48);
+  --accent-text: #e0f2fe;
+
+  --primary-btn: #1d4ed8;
+  --primary-btn-hover: #2563eb;
+  --danger: #f87171;
+  --danger-bg: rgba(248, 113, 113, 0.14);
+  --danger-border: rgba(248, 113, 113, 0.42);
+  --success: #22c55e;
+  --warning: #f59e0b;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --font-sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="light"] {
+  --canvas-bg: #f8fafc;
+  --surface-bg: #ffffff;
+  --surface-elevated: #f1f5f9;
+  --surface-hover: #e2e8f0;
+  --border-color: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent: #0284c7;
+  --accent-bg: rgba(2, 132, 199, 0.1);
+  --accent-border: rgba(2, 132, 199, 0.42);
+  --accent-text: #0c4a6e;
+
+  --primary-btn: #2563eb;
+  --primary-btn-hover: #1d4ed8;
+  --danger: #dc2626;
+  --danger-bg: rgba(220, 38, 38, 0.08);
+  --danger-border: rgba(220, 38, 38, 0.35);
+  --success: #16a34a;
+  --warning: #d97706;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
