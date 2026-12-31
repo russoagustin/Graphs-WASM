@@ -38,6 +38,7 @@ impl GraphStudio {
             .graph
             .try_add_node(label, x, y)
             .map_err(StudioError::from)?;
+        self.runner.clear();
         self.controller.selection = Selection::Node(id);
         self.render_if_attached()?;
         Ok(id.0)
@@ -75,6 +76,7 @@ impl GraphStudio {
         self.graph
             .remove_node(NodeId(id))
             .map_err(StudioError::from)?;
+        self.runner.clear();
         self.controller.prune_selection(&self.graph);
         self.render_if_attached()?;
         Ok(())
@@ -86,6 +88,7 @@ impl GraphStudio {
             .graph
             .add_edge(NodeId(source), NodeId(target), weight)
             .map_err(StudioError::from)?;
+        self.runner.clear();
         self.controller.selection = Selection::Edge(id);
         self.render_if_attached()?;
         Ok(id.0)
@@ -96,6 +99,7 @@ impl GraphStudio {
         self.graph
             .set_edge_weight(EdgeId(id), weight)
             .map_err(StudioError::from)?;
+        self.runner.clear();
         self.render_if_attached()?;
         Ok(())
     }
@@ -105,6 +109,7 @@ impl GraphStudio {
         self.graph
             .remove_edge(EdgeId(id))
             .map_err(StudioError::from)?;
+        self.runner.clear();
         self.controller.prune_selection(&self.graph);
         self.render_if_attached()?;
         Ok(())
@@ -113,6 +118,9 @@ impl GraphStudio {
     /// Deletes the currently selected node or edge, returning whether anything changed.
     pub fn delete_selected(&mut self) -> Result<bool, JsValue> {
         let outcome = self.controller.delete_selection(&mut self.graph);
+        if outcome.graph_changed {
+            self.runner.clear();
+        }
         if outcome.needs_redraw {
             self.render_if_attached()?;
         }
@@ -130,6 +138,7 @@ impl GraphStudio {
         edges.sort_by_key(|e| e.id);
 
         self.graph = Graph::from_parts(directed, nodes, edges).map_err(StudioError::from)?;
+        self.runner.clear();
         self.render_if_attached()?;
         Ok(())
     }
@@ -138,6 +147,7 @@ impl GraphStudio {
     pub fn clear_graph(&mut self) -> Result<(), JsValue> {
         self.graph = Graph::new(self.graph.directed);
         self.metadata = GraphMetadata::default();
+        self.runner.clear();
         self.controller.reset_state(0);
         self.render_if_attached()?;
         Ok(())
@@ -168,6 +178,7 @@ impl GraphStudio {
             name: Some("Sample Weighted Graph".into()),
             description: Some("Starter graph for editing and shortest-path exploration.".into()),
         };
+        self.runner.clear();
         self.controller.reset_state(6);
         self.camera.fit_to_graph(&self.graph, 90.0);
         self.render_if_attached()?;
@@ -193,6 +204,7 @@ impl GraphStudio {
         let next_label = graph.node_count() as u32;
         self.graph = graph;
         self.metadata = metadata;
+        self.runner.clear();
         self.controller.reset_state(next_label);
         self.camera.fit_to_graph(&self.graph, 90.0);
         self.render_if_attached()?;

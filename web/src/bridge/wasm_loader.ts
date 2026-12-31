@@ -2,7 +2,14 @@
 
 import initWasm, { GraphStudio } from "@pkg/graph_studio_wasm";
 import { StudioEventBus } from "./events";
-import type { EventOutcome, StudioSnapshot, ThemeId, ToolId } from "./types";
+import type {
+  AlgorithmMetadataDto,
+  EventOutcome,
+  RunnerViewDto,
+  StudioSnapshot,
+  ThemeId,
+  ToolId,
+} from "./types";
 
 let wasmInitPromise: Promise<void> | null = null;
 
@@ -32,6 +39,9 @@ export class StudioBridge {
   private resizeObserver: ResizeObserver | null = null;
   private cleanupListeners: (() => void) | null = null;
   private currentSnapshot: StudioSnapshot;
+  private currentExecution: RunnerViewDto | null = null;
+  private playbackTimer: number | null = null;
+  private playbackSpeed = 1.0;
   private isDragging = false;
 
   private constructor(studio: GraphStudio) {
@@ -47,6 +57,10 @@ export class StudioBridge {
 
   get snapshot(): StudioSnapshot {
     return this.currentSnapshot;
+  }
+
+  get execution(): RunnerViewDto | null {
+    return this.currentExecution;
   }
 
   attachCanvas(canvas: HTMLCanvasElement): void {
@@ -256,6 +270,7 @@ export class StudioBridge {
     try {
       this.studio.import_json(json);
       this.syncSnapshot();
+      this.syncExecution();
       this.events.emit("status", "Imported graph JSON");
       return true;
     } catch (err) {
@@ -264,7 +279,142 @@ export class StudioBridge {
     }
   }
 
+  availableAlgorithms(): AlgorithmMetadataDto[] {
+    try {
+      return this.studio.available_algorithms() as AlgorithmMetadataDto[];
+    } catch (err) {
+      this.reportError(err);
+      return [];
+    }
+  }
+
+  runAlgorithm(algorithmId: string, startNode: number, targetNode: number | null): boolean {
+    this.pausePlayback();
+    try {
+      this.studio.run_algorithm(algorithmId, startNode, targetNode ?? undefined);
+      this.studio.set_execution_speed(this.playbackSpeed);
+      this.syncExecution();
+      const exec = this.currentExecution;
+      if (exec) {
+        this.events.emit(
+          "status",
+          `Running ${exec.algorithm_name} (${exec.cursor}/${exec.total_steps})`,
+        );
+      }
+      return true;
+    } catch (err) {
+      this.reportError(err);
+      return false;
+    }
+  }
+
+  stopAlgorithm(): void {
+    this.pausePlayback();
+    try {
+      this.studio.stop_algorithm();
+      this.syncExecution();
+      this.events.emit("status", "Cleared algorithm trace");
+    } catch (err) {
+      this.reportError(err);
+    }
+  }
+
+  stepForward(): boolean {
+    try {
+      const changed = this.studio.step_forward();
+      if (!changed) {
+        this.pausePlayback();
+      }
+      this.syncExecution();
+      return changed;
+    } catch (err) {
+      this.pausePlayback();
+      this.reportError(err);
+      return false;
+    }
+  }
+
+  stepBackward(): boolean {
+    this.pausePlayback();
+    try {
+      const changed = this.studio.step_backward();
+      this.syncExecution();
+      return changed;
+    } catch (err) {
+      this.reportError(err);
+      return false;
+    }
+  }
+
+  jumpToStep(index: number): boolean {
+    this.pausePlayback();
+    try {
+      const changed = this.studio.jump_to_step(index);
+      this.syncExecution();
+      return changed;
+    } catch (err) {
+      this.reportError(err);
+      return false;
+    }
+  }
+
+  resetExecution(): void {
+    this.pausePlayback();
+    try {
+      this.studio.reset_execution();
+      this.syncExecution();
+    } catch (err) {
+      this.reportError(err);
+    }
+  }
+
+  togglePlayback(): void {
+    if (!this.currentExecution) return;
+    if (this.playbackTimer !== null) {
+      this.pausePlayback();
+      return;
+    }
+    try {
+      if (this.currentExecution.cursor >= this.currentExecution.total_steps) {
+        this.studio.reset_execution();
+      }
+      this.studio.set_execution_playing(true);
+      this.syncExecution();
+      this.scheduleNextTick();
+    } catch (err) {
+      this.pausePlayback();
+      this.reportError(err);
+    }
+  }
+
+  pausePlayback(): void {
+    if (this.playbackTimer !== null) {
+      window.clearTimeout(this.playbackTimer);
+      this.playbackTimer = null;
+    }
+    try {
+      if (this.currentExecution?.playing) {
+        this.studio.set_execution_playing(false);
+        this.syncExecution();
+      }
+    } catch {
+      // Ignore cleanup errors if WASM state was already cleared.
+    }
+  }
+
+  setPlaybackSpeed(speed: number): void {
+    if (!Number.isFinite(speed) || speed <= 0) return;
+    this.playbackSpeed = Math.min(4, Math.max(0.25, speed));
+    try {
+      this.studio.set_execution_speed(this.playbackSpeed);
+      this.syncExecution();
+    } catch (err) {
+      this.reportError(err);
+    }
+  }
+
   dispose(): void {
+    this.pausePlayback();
     this.detachCanvas();
     this.studio.free();
   }
@@ -273,6 +423,7 @@ export class StudioBridge {
     try {
       action();
       this.syncSnapshot();
+      this.syncExecution();
       this.syncCursorAttributes();
     } catch (err) {
       this.reportError(err);
@@ -288,12 +439,43 @@ export class StudioBridge {
     ) {
       this.syncSnapshot();
     }
+    if (outcome.graph_changed) {
+      this.syncExecution();
+    }
     this.syncCursorAttributes();
   }
 
   private syncSnapshot(): void {
     this.currentSnapshot = this.readSnapshot();
     this.events.emit("snapshot", this.currentSnapshot);
+  }
+
+  private syncExecution(): void {
+    const view = this.studio.get_execution_snapshot() as RunnerViewDto | null;
+    if (!view && this.playbackTimer !== null) {
+      window.clearTimeout(this.playbackTimer);
+      this.playbackTimer = null;
+    }
+    this.currentExecution = view;
+    this.events.emit("execution", view);
+  }
+
+  private scheduleNextTick(): void {
+    if (this.playbackTimer !== null) {
+      window.clearTimeout(this.playbackTimer);
+    }
+    const baseMs = 700;
+    const delay = Math.max(90, Math.round(baseMs / this.playbackSpeed));
+    this.playbackTimer = window.setTimeout(() => {
+      this.playbackTimer = null;
+      if (!this.currentExecution?.playing) return;
+      const advanced = this.stepForward();
+      if (advanced && this.currentExecution?.playing) {
+        this.scheduleNextTick();
+      } else {
+        this.pausePlayback();
+      }
+    }, delay);
   }
 
   private readSnapshot(): StudioSnapshot {

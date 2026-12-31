@@ -1,5 +1,6 @@
 //! Error types and conversion to `JsValue` across the WASM/JS boundary.
 
+use graph_studio_core::algorithms::AlgorithmError;
 use graph_studio_core::io::serialization::SerializationError;
 use graph_studio_core::structures::graph::GraphError;
 use std::fmt;
@@ -9,6 +10,7 @@ use wasm_bindgen::JsValue;
 #[derive(Debug)]
 pub enum StudioError {
     Graph(GraphError),
+    Algorithm(AlgorithmError),
     Serialization(SerializationError),
     Canvas(String),
     InvalidTool(String),
@@ -20,6 +22,7 @@ impl fmt::Display for StudioError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::Graph(err) => write!(f, "{err}"),
+            Self::Algorithm(err) => write!(f, "{err}"),
             Self::Serialization(err) => write!(f, "{err}"),
             Self::Canvas(msg) => write!(f, "canvas error: {msg}"),
             Self::InvalidTool(name) => write!(f, "unknown tool '{name}'"),
@@ -33,6 +36,7 @@ impl std::error::Error for StudioError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             Self::Graph(err) => Some(err),
+            Self::Algorithm(err) => Some(err),
             Self::Serialization(err) => Some(err),
             Self::Canvas(_)
             | Self::InvalidTool(_)
@@ -45,6 +49,12 @@ impl std::error::Error for StudioError {
 impl From<GraphError> for StudioError {
     fn from(err: GraphError) -> Self {
         Self::Graph(err)
+    }
+}
+
+impl From<AlgorithmError> for StudioError {
+    fn from(err: AlgorithmError) -> Self {
+        Self::Algorithm(err)
     }
 }
 

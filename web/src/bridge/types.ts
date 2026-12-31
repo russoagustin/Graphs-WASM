@@ -98,3 +98,48 @@ export const TOOLS: readonly ToolMeta[] = [
     hint: "Drag canvas to pan. Scroll to zoom. Hold Space anytime to pan.",
   },
 ] as const;
+
+export type AlgorithmNodeState = "default" | "queued" | "active" | "visited" | "path";
+export type AlgorithmEdgeState = "default" | "active" | "visited" | "path";
+
+export interface AlgorithmMetadataDto {
+  id: string;
+  name: string;
+  category: string;
+  complexity: string;
+  description: string;
+  supports_target: boolean;
+  allows_negative_weights: boolean;
+  uses_weights: boolean;
+  pseudocode: string[];
+}
+
+export interface ExecutionSnapshotDto {
+  step_index: number;
+  node_states: Record<string, AlgorithmNodeState>;
+  edge_states: Record<string, AlgorithmEdgeState>;
+  distances: Record<string, number | null>;
+  parents: Record<string, number | null>;
+  queue: number[];
+  stack: number[];
+  visit_order: number[];
+  message: string;
+  pseudocode_line: number | null;
+  finished: boolean;
+}
+
+export interface RunnerViewDto {
+  algorithm_id: string;
+  algorithm_name: string;
+  category: string;
+  complexity: string;
+  start_node: number;
+  target_node: number | null;
+  pseudocode: string[];
+  summary: string;
+  cursor: number;
+  total_steps: number;
+  playing: boolean;
+  speed: number;
+  snapshot: ExecutionSnapshotDto;
+}

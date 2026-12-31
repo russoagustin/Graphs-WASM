@@ -31,7 +31,7 @@ impl ThemeKind {
     }
 }
 
-/// Visual state for a rendered node (extended in Phase 3 for algorithm playback).
+/// Visual state for a rendered node.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum NodeVisualState {
     #[default]
@@ -39,6 +39,7 @@ pub enum NodeVisualState {
     Hovered,
     Selected,
     EdgeDraftSource,
+    Queued,
     Active,
     Visited,
     Path,
@@ -89,6 +90,7 @@ pub struct Theme {
     pub node_hovered: NodeStyle,
     pub node_selected: NodeStyle,
     pub node_draft_source: NodeStyle,
+    pub node_queued: NodeStyle,
     pub node_active: NodeStyle,
     pub node_visited: NodeStyle,
     pub node_path: NodeStyle,
@@ -116,6 +118,7 @@ impl Theme {
             NodeVisualState::Hovered => self.node_hovered,
             NodeVisualState::Selected => self.node_selected,
             NodeVisualState::EdgeDraftSource => self.node_draft_source,
+            NodeVisualState::Queued => self.node_queued,
             NodeVisualState::Active => self.node_active,
             NodeVisualState::Visited => self.node_visited,
             NodeVisualState::Path => self.node_path,
@@ -170,6 +173,13 @@ impl Theme {
                 text: "#ffffff",
                 halo: Some("rgba(56, 189, 248, 0.36)"),
                 stroke_width: 3.0,
+            },
+            node_queued: NodeStyle {
+                fill: "#312e81",
+                stroke: "#a5b4fc",
+                text: "#eef2ff",
+                halo: Some("rgba(129, 140, 248, 0.24)"),
+                stroke_width: 2.5,
             },
             node_active: NodeStyle {
                 fill: "#d97706",
@@ -273,6 +283,13 @@ impl Theme {
                 text: "#ffffff",
                 halo: Some("rgba(2, 132, 199, 0.28)"),
                 stroke_width: 3.0,
+            },
+            node_queued: NodeStyle {
+                fill: "#e0e7ff",
+                stroke: "#4f46e5",
+                text: "#312e81",
+                halo: Some("rgba(79, 70, 229, 0.2)"),
+                stroke_width: 2.5,
             },
             node_active: NodeStyle {
                 fill: "#f59e0b",

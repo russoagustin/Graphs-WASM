@@ -7,11 +7,12 @@ use crate::renderer::hit_test::{
 };
 use crate::renderer::theme::{EdgeVisualState, NodeVisualState, Theme};
 use graph_studio_core::structures::graph::{Edge, EdgeId, Graph, Node, NodeId};
+use std::collections::BTreeMap;
 use std::f64::consts::{PI, TAU};
 use wasm_bindgen::JsCast;
 use web_sys::{CanvasRenderingContext2d, HtmlCanvasElement};
 
-/// Per-frame visual state supplied by the interaction controller (and later the execution engine).
+/// Per-frame visual state supplied by the interaction controller and execution engine.
 #[derive(Debug, Clone, Default)]
 pub struct RenderState {
     pub selected_node: Option<NodeId>,
@@ -20,6 +21,10 @@ pub struct RenderState {
     pub hovered_edge: Option<EdgeId>,
     /// Active edge creation preview: `(source_node_id, cursor_world_x, cursor_world_y)`.
     pub edge_draft: Option<(NodeId, f64, f64)>,
+    /// Algorithm execution node highlights (applied below active hover/draft feedback).
+    pub node_highlights: BTreeMap<NodeId, NodeVisualState>,
+    /// Algorithm execution edge highlights.
+    pub edge_highlights: BTreeMap<EdgeId, EdgeVisualState>,
 }
 
 /// HTML5 Canvas 2D renderer with `devicePixelRatio` scaling.
@@ -104,16 +109,20 @@ impl CanvasRenderer {
         ctx.scale(camera.zoom, camera.zoom)
             .map_err(|err| StudioError::Canvas(format!("{err:?}")))?;
 
-        // 4. Edges (sorted deterministically so selection/hover draw on top nicely)
+        // 4. Edges (sorted deterministically so selection/hover/path draw on top nicely)
         let offsets = compute_edge_offsets(graph);
         let mut edges: Vec<&Edge> = graph.edges().collect();
         edges.sort_by_key(|edge| {
             let state_rank = if state.selected_edge == Some(edge.id) {
-                2
+                4
             } else if state.hovered_edge == Some(edge.id) {
-                1
+                3
             } else {
-                0
+                match state.edge_highlights.get(&edge.id).copied() {
+                    Some(EdgeVisualState::Path | EdgeVisualState::Active) => 2,
+                    Some(EdgeVisualState::Visited) => 1,
+                    _ => 0,
+                }
             };
             (state_rank, edge.id)
         });
@@ -121,7 +130,9 @@ impl CanvasRenderer {
         for edge in edges {
             let offset = offsets.get(&edge.id).copied().unwrap_or(0.0);
             if let Some(geom) = compute_edge_geometry(graph, edge, offset, DEFAULT_NODE_RADIUS) {
-                let visual = if state.selected_edge == Some(edge.id) {
+                let visual = if let Some(&algo_state) = state.edge_highlights.get(&edge.id) {
+                    algo_state
+                } else if state.selected_edge == Some(edge.id) {
                     EdgeVisualState::Selected
                 } else if state.hovered_edge == Some(edge.id) {
                     EdgeVisualState::Hovered
@@ -139,14 +150,21 @@ impl CanvasRenderer {
             }
         }
 
-        // 6. Nodes (sorted deterministically by ID, with selected/hovered topmost)
+        // 6. Nodes (sorted deterministically by ID, with active/path/selected/hovered topmost)
         let mut nodes: Vec<&Node> = graph.nodes().collect();
         nodes.sort_by_key(|node| {
-            let state_rank = if state.selected_node == Some(node.id) {
+            let state_rank = if state.edge_draft.is_some_and(|(src, _, _)| src == node.id) {
+                4
+            } else if state.selected_node == Some(node.id) {
                 3
-            } else if state.edge_draft.is_some_and(|(src, _, _)| src == node.id) {
+            } else if matches!(
+                state.node_highlights.get(&node.id),
+                Some(NodeVisualState::Active | NodeVisualState::Path)
+            ) {
                 2
-            } else if state.hovered_node == Some(node.id) {
+            } else if state.hovered_node == Some(node.id)
+                || state.node_highlights.contains_key(&node.id)
+            {
                 1
             } else {
                 0
@@ -157,6 +175,8 @@ impl CanvasRenderer {
         for node in nodes {
             let visual = if state.edge_draft.is_some_and(|(src, _, _)| src == node.id) {
                 NodeVisualState::EdgeDraftSource
+            } else if let Some(&algo_state) = state.node_highlights.get(&node.id) {
+                algo_state
             } else if state.selected_node == Some(node.id) {
                 NodeVisualState::Selected
             } else if state.hovered_node == Some(node.id) {

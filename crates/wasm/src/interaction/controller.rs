@@ -120,6 +120,7 @@ impl InteractionController {
             hovered_node: self.hovered.node_id(),
             hovered_edge: self.hovered.edge_id(),
             edge_draft,
+            ..RenderState::default()
         }
     }
 

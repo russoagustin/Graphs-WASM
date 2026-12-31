@@ -8,6 +8,7 @@ import "./styles/panels.css";
 
 import { StudioBridge } from "./bridge/wasm_loader";
 import { mountInspector } from "./ui/inspector";
+import { mountPlaybackBar } from "./ui/playback_bar";
 import { mountStatusBar } from "./ui/status_bar";
 import { mountToolbar } from "./ui/toolbar";
 
@@ -43,13 +44,16 @@ async function bootstrap(): Promise<void> {
 
   canvasArea.append(canvas, emptyHint);
 
+  const playbackEl = document.createElement("section");
+  playbackEl.setAttribute("aria-label", "Algorithm playback controls");
   const inspectorEl = document.createElement("aside");
   const statusEl = document.createElement("footer");
 
-  shell.append(toolbarEl, canvasArea, inspectorEl, statusEl);
+  shell.append(toolbarEl, canvasArea, playbackEl, inspectorEl, statusEl);
   app.replaceChildren(shell);
 
   mountToolbar(toolbarEl, bridge);
+  mountPlaybackBar(playbackEl, bridge);
   mountInspector(inspectorEl, bridge);
   mountStatusBar(statusEl, bridge);
 

@@ -106,6 +106,9 @@ impl GraphStudio {
         let outcome = self
             .controller
             .on_pointer_down(x, y, button, &mut self.graph, &self.camera);
+        if outcome.graph_changed {
+            self.runner.clear();
+        }
         if outcome.needs_redraw {
             self.render_if_attached()?;
         }
@@ -153,6 +156,9 @@ impl GraphStudio {
     /// Forwards a keyboard key-down event.
     pub fn key_down(&mut self, key: &str) -> Result<JsValue, JsValue> {
         let outcome = self.controller.on_key_down(key, &mut self.graph);
+        if outcome.graph_changed {
+            self.runner.clear();
+        }
         if outcome.needs_redraw {
             self.render_if_attached()?;
         }
