@@ -2,7 +2,7 @@
 
 Interactive graphical tool built with **Rust + WebAssembly** for creating, visualizing, and stepping through algorithms on data structures, with a primary focus on **graphs**.
 
-> **Project status:** Initial scaffold (folder structure, configuration, and documentation only; no logic implemented yet).
+> **Project status:** Phases 1–3 implemented — functional graph editor, JSON import/export, interactive Canvas 2D renderer, and step-by-step execution engine (`BFS`, `DFS`, `Dijkstra`) with playback controls and inspector panel. Phases 4–5 (advanced algorithms, automatic layouts, undo/redo, DOT/matrix formats, and extra structures) are still planned.
 
 ---
 
@@ -192,14 +192,20 @@ If you have `just` installed:
 
 ---
 
-## Planned Features
+## Features
 
-- **Interactive graph editor:** create/edit/delete nodes and edges (directed, undirected, weighted), pan/zoom, multi-selection, and undo/redo.
-- **Visualization and step-by-step execution:** play/pause controls, speed adjustment, step forward/backward, state highlighting, and inspection of auxiliary structures (queue, stack, distance table, DSU).
-- **Graph algorithms:** BFS, DFS, Dijkstra, A*, Bellman-Ford, Floyd-Warshall, Kruskal, Prim, topological sort (Kahn), and strongly connected components (Tarjan/Kosaraju).
-- **Other data structures:** trees (binary, BST, AVL, heap), linked lists, stacks, and queues.
+### Implemented (Phases 1–3)
+- **Graph core & serialization:** directed/undirected weighted graphs with CRUD operations, validation, unit/integration tests, and versioned JSON import/export.
+- **Interactive Canvas 2D editor:** HiDPI rendering, pan/zoom camera, light/dark themes, hit-testing, and editing tools (`select`, `add node`, `add edge`, `move`, `delete`, `pan`).
+- **Step-by-step execution engine:** deterministic `ExecutionStep` / `Snapshot` / `Runner` timeline supporting play/pause, speed control (`0.25×`–`4×`), step forward/backward, and random seeking.
+- **Initial algorithms:** `BFS`, `DFS`, and `Dijkstra` (with negative-weight validation and optional target path reconstruction).
+- **Execution UI:** bottom playback control bar (algorithm selector, start/target nodes, timeline scrubber) and right inspector panel (step message, color legend, queue/stack, visit order, distance/parent table, and highlighted pseudocode).
+
+### Planned (Phases 4–5)
+- **Advanced algorithms:** `A*`, `Bellman-Ford`, `Floyd-Warshall`, `Kruskal`, `Prim`, topological sort (`Kahn`), and strongly connected components (`Tarjan`/`Kosaraju`).
 - **Automatic layouts:** force-directed, hierarchical, circular, and grid.
-- **Import and export:** versioned custom JSON, Graphviz DOT, and adjacency matrix/list.
+- **Editor history:** Undo/Redo stack in `crates/wasm/src/interaction/history.rs`.
+- **External formats & structures:** Graphviz DOT, adjacency matrix/list import/export, trees (BST/AVL/heap), linked lists, stacks, queues, and example graphs in `examples/`.
 
 ---
 
